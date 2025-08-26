@@ -1,0 +1,502 @@
+      *----------------------------------------------------------------*
+       IDENTIFICATION                      DIVISION.
+      *----------------------------------------------------------------*
+       PROGRAM-ID.                         P1OY190V.
+       AUTHOR.                             MARCOS E GUILHERME.
+
+      *----------------------------------------------------------------*
+       ENVIRONMENT                         DIVISION.
+      *----------------------------------------------------------------*
+       CONFIGURATION                       SECTION.
+       SPECIAL-NAMES.
+           DECIMAL-POINT IS COMMA.
+
+      *----------------------------------------------------------------*
+       DATA                                DIVISION.
+      *----------------------------------------------------------------*
+       WORKING-STORAGE                     SECTION.
+      *----------------------------------------------------------------*
+       77  WS-MSG-ERRO                     PIC X(80).
+       77  WS-LENGTH                       PIC S9(04) COMP.
+
+       01  WS-VAR-TEMPO.
+           05 WS-DATA                      PIC X(10).
+           05 WS-HORARIO                   PIC X(08).
+
+       77  WS-SQLCODE                      PIC X(10).
+       77  WS-RESP                         PIC X(10).
+       77  WS-RESP2                        PIC X(10).
+       77  NUM-RANDOM                      PIC 9(01).
+       77  NUM-RANDOM-X                    PIC X(01).
+       77  WS-FIM-DE-JOGO                  PIC X(01).
+       77  WS-MULT1                        PIC 9(1).
+       77  WS-MULT2                        USAGE COMP-2.
+       77  WS-VALOR-RANDOM                 PIC 9(02).
+       77  DUMMY-RAND                      PIC 9(9) COMP-5.
+       77  WS-TERMID                       PIC X(10).
+       77  WS-TIMER-TRAN                   PIC X(10).
+       77  WS-REQID                        PIC X(07).
+       77  WS-POS-ATUAL                    PIC 9(03).
+
+
+       01  WS-DFHCOMMAREA.
+           05 WS-FASE                      PIC X(01).
+           05 SEQUENCIA-DFH                PIC X(08).
+           05 CONT-DFH                     PIC 9(03).
+           05 TAMANHO-SEQ-DFH              PIC 9(03).
+           05 RODADA-DFH                   PIC 9(03).
+           05 WS-COR                       PIC X(01).
+           05 WS-INDEX-DFH                 PIC 9(03).
+           05 PONTOS                       PIC 9(05).
+           05 SEQ-VITORIA                  PIC 9(03).
+           05 USUARIO                      PIC X(20).
+
+           COPY M1OY190.
+           COPY DFHAID.
+           COPY DFHBMSCA.
+           COPY DFHBMSCO.
+
+      *    EXEC SQL
+      *       INCLUDE DCLTCCG
+      *    END-EXEC.
+      *
+      *    EXEC SQL
+      *       INCLUDE SQLCA
+      *    END-EXEC.
+      *----------------------------------------------------------------*
+       LINKAGE                             SECTION.
+      *----------------------------------------------------------------*
+       01  DFHCOMMAREA.
+           05 OCCURS 0 TO 24576 TIMES DEPENDING ON EIBCALEN
+                                           PIC X(01).
+      *----------------------------------------------------------------*
+       PROCEDURE                           DIVISION.
+      *----------------------------------------------------------------*
+           EXEC CICS HANDLE CONDITION
+              MAPFAIL(999-MAPFAIL)
+              ERROR(999-ERROR)
+           END-EXEC
+
+      * SELETOR DE FASE - O MENU PRINCIPAL POSSUI 2 FASES
+      *    FASE 1 - ENVIA O MAPA PARA O TERMINAL
+      *    FASE 2 - TRATA O CAMPO T1OPC
+      *
+           MOVE DFHCOMMAREA                TO WS-DFHCOMMAREA
+           IF EIBCALEN EQUAL 0
+              MOVE '1'                     TO WS-FASE
+           END-IF
+
+           EVALUATE WS-FASE
+              WHEN '1' PERFORM 100-FASE1
+              WHEN '2' PERFORM 200-FASE2
+              WHEN '3' PERFORM 300-FASE3
+              WHEN OTHER
+                 MOVE +80                  TO WS-LENGTH
+                 MOVE 'ERRO NO NUMERO DA FASE'
+                                           TO WS-MSG-ERRO
+                 PERFORM 999-ENCERRA-TRANSACAO
+           END-EVALUATE
+           .
+
+       100-FASE1.
+           MOVE LOW-VALUES                 TO M1OY190O
+           MOVE 0 TO RODADA-DFH
+           MOVE 'PRESSIONE ENTER PARA INICIAR  ' TO MSGO
+           MOVE 'EDUARDO'                  TO USUARIO
+           PERFORM 999-TRATA-FASE2
+           .
+
+       200-FASE2.
+           EXEC CICS HANDLE AID
+              PF1     (210-PF1)
+              PF3     (220-PF3)
+              ENTER   (210-ENTER)
+              PF12    (291-PF12)
+              ANYKEY  (240-ANYKEY)
+           END-EXEC
+
+           EXEC CICS RECEIVE
+              MAP   ('M1OY190')
+              MAPSET('M1OY190')
+              INTO  (M1OY190I)
+           END-EXEC
+           MOVE 'PRESSIONE ENTER PARA INICIAR  ' TO MSGO
+           .
+      * ENTER COMECA O JOGO
+       210-PF1.
+           MOVE '1'                        TO WS-FASE
+
+           EXEC CICS XCTL
+               PROGRAM('P1OY189V')
+               COMMAREA(WS-DFHCOMMAREA)
+               LENGTH(LENGTH OF WS-DFHCOMMAREA)
+           END-EXEC
+           .
+       210-ENTER.
+           IF RODADA-DFH  = 0
+              MOVE 2 TO TAMANHO-SEQ-DFH
+           ELSE
+              ADD 2                        TO TAMANHO-SEQ-DFH
+           END-IF
+           PERFORM 999-TIRA-A-COR
+           MOVE DFHBMDAR                   TO MSGP1O
+           MOVE 'ATENCAO A SEQUENCIA!          ' TO MSGO
+           PERFORM 999-MANDA-TELA
+           PERFORM 999-SEQUENCIA-ALEATORIA
+           .
+       220-PF3.
+           MOVE +80                        TO WS-LENGTH
+           MOVE 'TERMINO NORMAL DA TRANSACAO Y190'
+                                           TO WS-MSG-ERRO
+           PERFORM 999-ENCERRA-TRANSACAO
+           .
+
+
+
+       291-PF12.
+           MOVE '1'                        TO WS-FASE
+
+           EXEC CICS XCTL
+               PROGRAM('P1OY1YZV')
+               COMMAREA(WS-DFHCOMMAREA)
+               LENGTH(LENGTH OF WS-DFHCOMMAREA)
+           END-EXEC
+           .
+
+       240-ANYKEY.
+           PERFORM 999-TRATA-FASE2
+           .
+
+       300-FASE3.
+           EXEC CICS HANDLE AID
+              PF6     (360-PF6)
+              PF7     (370-PF7)
+              PF8     (380-PF8)
+              PF9     (390-PF9)
+              ANYKEY  (340-ANYKEY)
+           END-EXEC
+
+           EXEC CICS RECEIVE
+              MAP   ('M1OY190')
+              MAPSET('M1OY190')
+              INTO  (M1OY190I)
+           END-EXEC
+
+           .
+      * CHECAGEM AZUL
+       360-PF6.
+           MOVE '1'                        TO WS-COR
+      * TIRA A COR DO VERMELHO
+           MOVE DFHNEUTR TO RED1C
+           MOVE DFHNEUTR TO RED2C
+           MOVE DFHNEUTR TO RED3C
+           MOVE DFHNEUTR TO RED4C
+      * TIRA A COR DO AMARELO
+           MOVE DFHNEUTR TO YELLOW1C
+           MOVE DFHNEUTR TO YELLOW2C
+           MOVE DFHNEUTR TO YELLOW3C
+           MOVE DFHNEUTR TO YELLOW4C
+      * TIRA A COR DO VERDE
+           MOVE DFHNEUTR TO GREEN1C
+           MOVE DFHNEUTR TO GREEN2C
+           MOVE DFHNEUTR TO GREEN3C
+           MOVE DFHNEUTR TO GREEN4C
+           PERFORM 999-COLOCA-AZUL
+           PERFORM 999-MANDA-TELA
+           EXEC CICS DELAY FOR SECONDS(1) END-EXEC.
+           PERFORM 999-TIRA-A-COR
+           PERFORM 999-MANDA-TELA
+           EXEC CICS DELAY FOR SECONDS(1) END-EXEC.
+           PERFORM 999-VERIFICA-TECLA
+           .
+      * CHECAGEM VERDE
+       370-PF7.
+           MOVE '2'                        TO WS-COR
+      * TIRA A COR DO VERMELHO
+           MOVE DFHNEUTR TO RED1C
+           MOVE DFHNEUTR TO RED2C
+           MOVE DFHNEUTR TO RED3C
+           MOVE DFHNEUTR TO RED4C
+      * TIRA A COR DO AMARELO
+           MOVE DFHNEUTR TO YELLOW1C
+           MOVE DFHNEUTR TO YELLOW2C
+           MOVE DFHNEUTR TO YELLOW3C
+           MOVE DFHNEUTR TO YELLOW4C
+      * TIRA A COR DO AZUL
+           MOVE DFHNEUTR TO BLUE1C
+           MOVE DFHNEUTR TO BLUE2C
+           MOVE DFHNEUTR TO BLUE3C
+           MOVE DFHNEUTR TO BLUE4C
+           PERFORM 999-COLOCA-VERDE
+           PERFORM 999-MANDA-TELA
+           EXEC CICS DELAY FOR SECONDS(1) END-EXEC.
+           PERFORM 999-TIRA-A-COR
+           PERFORM 999-MANDA-TELA
+           EXEC CICS DELAY FOR SECONDS(1) END-EXEC.
+           PERFORM 999-VERIFICA-TECLA
+           .
+
+      * CHECAGEM VERMELHO
+       380-PF8.
+           MOVE '3'                        TO WS-COR
+      * TIRA A COR DO AMARELO
+           MOVE DFHNEUTR TO YELLOW1C
+           MOVE DFHNEUTR TO YELLOW2C
+           MOVE DFHNEUTR TO YELLOW3C
+           MOVE DFHNEUTR TO YELLOW4C
+      * TIRA A COR DO AZUL
+           MOVE DFHNEUTR TO BLUE1C
+           MOVE DFHNEUTR TO BLUE2C
+           MOVE DFHNEUTR TO BLUE3C
+           MOVE DFHNEUTR TO BLUE4C
+      * TIRA A COR DO VERDE
+           MOVE DFHNEUTR TO GREEN1C
+           MOVE DFHNEUTR TO GREEN2C
+           MOVE DFHNEUTR TO GREEN3C
+           MOVE DFHNEUTR TO GREEN4C
+           PERFORM 999-COLOCA-VERMELHO
+           PERFORM 999-MANDA-TELA
+           EXEC CICS DELAY FOR SECONDS(1) END-EXEC.
+           PERFORM 999-TIRA-A-COR
+           PERFORM 999-MANDA-TELA
+           EXEC CICS DELAY FOR SECONDS(1) END-EXEC.
+           PERFORM 999-VERIFICA-TECLA
+           .
+
+      * CHECAGEM AMARELO
+       390-PF9.
+           MOVE '4'                        TO WS-COR
+      * TIRA A COR DO VERMELHO
+           MOVE DFHNEUTR TO RED1C
+           MOVE DFHNEUTR TO RED2C
+           MOVE DFHNEUTR TO RED3C
+           MOVE DFHNEUTR TO RED4C
+      * TIRA A COR DO AZUL
+           MOVE DFHNEUTR TO BLUE1C
+           MOVE DFHNEUTR TO BLUE2C
+           MOVE DFHNEUTR TO BLUE3C
+           MOVE DFHNEUTR TO BLUE4C
+      * TIRA A COR DO VERDE
+           MOVE DFHNEUTR TO GREEN1C
+           MOVE DFHNEUTR TO GREEN2C
+           MOVE DFHNEUTR TO GREEN3C
+           MOVE DFHNEUTR TO GREEN4C
+           PERFORM 999-COLOCA-AMARELO
+           PERFORM 999-MANDA-TELA
+           EXEC CICS DELAY FOR SECONDS(1) END-EXEC.
+           PERFORM 999-TIRA-A-COR
+           PERFORM 999-MANDA-TELA
+           EXEC CICS DELAY FOR SECONDS(1) END-EXEC.
+           PERFORM 999-VERIFICA-TECLA
+           .
+       340-ANYKEY.
+           MOVE 'UTILIZE AS TECLAS INDICADAS' TO MSGO
+           PERFORM 999-TRATA-FASE3
+           .
+
+       999-COLOCA-AZUL.
+           MOVE DFHBLUE  TO BLUE1C
+           MOVE DFHBLUE  TO BLUE2C
+           MOVE DFHBLUE  TO BLUE3C
+           MOVE DFHBLUE  TO BLUE4C
+           .
+
+       999-COLOCA-VERMELHO.
+           MOVE DFHRED   TO RED1C
+           MOVE DFHRED   TO RED2C
+           MOVE DFHRED   TO RED3C
+           MOVE DFHRED   TO RED4C
+           .
+
+       999-COLOCA-VERDE.
+           MOVE DFHGREEN TO GREEN1C
+           MOVE DFHGREEN TO GREEN2C
+           MOVE DFHGREEN TO GREEN3C
+           MOVE DFHGREEN TO GREEN4C
+           .
+
+       999-COLOCA-AMARELO.
+           MOVE DFHYELLO TO YELLOW1C
+           MOVE DFHYELLO TO YELLOW2C
+           MOVE DFHYELLO TO YELLOW3C
+           MOVE DFHYELLO TO YELLOW4C
+           .
+
+       999-TIRA-A-COR.
+      * TIRA A COR DO VERMELHO
+           MOVE DFHNEUTR TO RED1C
+           MOVE DFHNEUTR TO RED2C
+           MOVE DFHNEUTR TO RED3C
+           MOVE DFHNEUTR TO RED4C
+      * TIRA A COR DO AMARELO
+           MOVE DFHNEUTR TO YELLOW1C
+           MOVE DFHNEUTR TO YELLOW2C
+           MOVE DFHNEUTR TO YELLOW3C
+           MOVE DFHNEUTR TO YELLOW4C
+      * TIRA A COR DO AZUL
+           MOVE DFHNEUTR TO BLUE1C
+           MOVE DFHNEUTR TO BLUE2C
+           MOVE DFHNEUTR TO BLUE3C
+           MOVE DFHNEUTR TO BLUE4C
+      * TIRA A COR DO VERDE
+           MOVE DFHNEUTR TO GREEN1C
+           MOVE DFHNEUTR TO GREEN2C
+           MOVE DFHNEUTR TO GREEN3C
+           MOVE DFHNEUTR TO GREEN4C
+           .
+
+       999-MOSTRA-AZUL.
+           PERFORM 999-COLOCA-AZUL
+           PERFORM 999-MANDA-TELA
+           EXEC CICS DELAY INTERVAL(1)   END-EXEC.
+           PERFORM 999-TIRA-A-COR
+           PERFORM 999-MANDA-TELA
+           EXEC CICS DELAY FOR SECONDS(1) END-EXEC.
+       999-MOSTRA-VERDE.
+           PERFORM 999-COLOCA-VERDE
+           PERFORM 999-MANDA-TELA
+           EXEC CICS DELAY INTERVAL(1)    END-EXEC.
+           PERFORM 999-TIRA-A-COR
+           PERFORM 999-MANDA-TELA
+           EXEC CICS DELAY FOR SECONDS(1) END-EXEC.
+       999-MOSTRA-AMARELO.
+           PERFORM 999-COLOCA-AMARELO
+           PERFORM 999-MANDA-TELA
+           EXEC CICS DELAY INTERVAL(1)   END-EXEC.
+           PERFORM 999-TIRA-A-COR
+           PERFORM 999-MANDA-TELA
+           EXEC CICS DELAY FOR SECONDS(1) END-EXEC.
+       999-MOSTRA-VERMELHO.
+           PERFORM 999-COLOCA-VERMELHO
+           PERFORM 999-MANDA-TELA
+           EXEC CICS DELAY INTERVAL(1)   END-EXEC.
+           PERFORM 999-TIRA-A-COR
+           PERFORM 999-MANDA-TELA
+           EXEC CICS DELAY FOR SECONDS(1) END-EXEC.
+
+       999-SEQUENCIA-ALEATORIA.
+           MOVE 'ATENCAO A SEQUENCIA!          ' TO MSGO
+           PERFORM VARYING WS-INDEX-DFH FROM 1 BY 1
+           UNTIL WS-INDEX-DFH > TAMANHO-SEQ-DFH
+           ACCEPT WS-MULT1 FROM TIME
+           COMPUTE WS-VALOR-RANDOM = WS-MULT1 * FUNCTION RANDOM
+           COMPUTE NUM-RANDOM = WS-VALOR-RANDOM + 1
+           COMPUTE WS-MULT2 = (FUNCTION RANDOM * 10) + 1
+           IF NUM-RANDOM > 4
+               COMPUTE NUM-RANDOM = NUM-RANDOM / WS-MULT2
+           END-IF
+              MOVE NUM-RANDOM TO NUM-RANDOM-X
+              IF SEQUENCIA-DFH = SPACES
+                    MOVE NUM-RANDOM-X TO SEQUENCIA-DFH
+                 ELSE
+                    MOVE NUM-RANDOM-X TO SEQUENCIA-DFH(WS-INDEX-DFH:1)
+              END-IF
+              PERFORM 999-TIRA-A-COR
+
+              EVALUATE NUM-RANDOM
+                 WHEN 1 PERFORM 999-MOSTRA-AZUL
+                 WHEN 2 PERFORM 999-MOSTRA-VERDE
+                 WHEN 3 PERFORM 999-MOSTRA-VERMELHO
+                 WHEN 4 PERFORM 999-MOSTRA-AMARELO
+                 WHEN OTHER PERFORM 999-ERROR
+              END-EVALUATE
+
+           END-PERFORM
+           MOVE 1                          TO CONT-DFH
+           PERFORM 999-TRATA-FASE3
+           .
+       999-VERIFICA-TECLA.
+           MOVE CONT-DFH                  TO WS-POS-ATUAL
+           IF SEQUENCIA-DFH(WS-POS-ATUAL:1) = WS-COR
+              ADD 1                        TO CONT-DFH
+              IF CONT-DFH > TAMANHO-SEQ-DFH
+                 ADD 1                     TO RODADA-DFH
+                 ADD 11                    TO PONTOS
+                 ADD 1                     TO SEQ-VITORIA
+           MOVE 'ENTER PARA A PROXIMA RODADA!  ' TO MSGO
+                 PERFORM 999-TRATA-FASE2
+              ELSE
+                 MOVE 'ACERTOU'            TO MSGO
+                 ADD 1                     TO PONTOS
+                 PERFORM 999-TRATA-FASE3
+              END-IF
+           ELSE
+              MOVE 0                       TO RODADA-DFH
+      *       PERFORM 999-ATUALIZA-PONTUACAO
+              PERFORM 999-GAMEOVER
+           END-IF
+           .
+       999-ENCERRA-TRANSACAO.
+            EXEC CICS SEND TEXT
+               FROM (WS-MSG-ERRO)
+               LENGTH(WS-LENGTH)
+               ERASE FREEKB ALARM
+            END-EXEC
+
+            EXEC CICS RETURN
+            END-EXEC
+            .
+       999-MANDA-TELA.
+            EXEC CICS SEND
+               MAP ('M1OY190')
+               MAPSET('M1OY190')
+               ERASE CURSOR
+            END-EXEC
+            .
+
+       999-GAMEOVER.
+           MOVE '1'                        TO WS-FASE
+           EXEC CICS XCTL
+               PROGRAM('P1OY188V')
+               COMMAREA(WS-DFHCOMMAREA)
+               LENGTH(LENGTH OF WS-DFHCOMMAREA)
+           END-EXEC
+           .
+       999-CHAMA-FASE1.
+           MOVE '1'                        TO WS-FASE
+
+           EXEC CICS XCTL
+               PROGRAM('P1OY190V')
+               COMMAREA(WS-DFHCOMMAREA)
+               LENGTH(LENGTH OF WS-DFHCOMMAREA)
+           END-EXEC
+           .
+       999-CHAMA-FASE2.
+           MOVE '2'                        TO WS-FASE
+
+           EXEC CICS RETURN
+               TRANSID('Y190')
+               COMMAREA(WS-DFHCOMMAREA)
+               LENGTH(LENGTH OF WS-DFHCOMMAREA)
+           END-EXEC
+           .
+       999-CHAMA-FASE3.
+           MOVE '3'                        TO WS-FASE
+
+           EXEC CICS RETURN
+               TRANSID('Y190')
+               COMMAREA(WS-DFHCOMMAREA)
+               LENGTH(LENGTH OF WS-DFHCOMMAREA)
+           END-EXEC
+           .
+       999-TRATA-FASE2.
+           PERFORM 999-MANDA-TELA
+           PERFORM 999-CHAMA-FASE2
+           .
+
+       999-TRATA-FASE3.
+           MOVE 'DIGITE A SEQUENCIA INTRODUZIDA' TO MSGO
+           PERFORM 999-MANDA-TELA
+           PERFORM 999-CHAMA-FASE3
+           .
+       999-MAPFAIL.
+           MOVE +80                        TO WS-LENGTH
+           MOVE 'ERRO GENERICO'            TO WS-MSG-ERRO
+           PERFORM 999-ENCERRA-TRANSACAO
+           .
+
+       999-ERROR.
+           MOVE +80                        TO WS-LENGTH
+           MOVE 'ERRO GENERICO'            TO WS-MSG-ERRO
+           PERFORM 999-ENCERRA-TRANSACAO
+           .

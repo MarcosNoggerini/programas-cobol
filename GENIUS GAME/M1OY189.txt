@@ -1,0 +1,99 @@
+M1OY189  DFHMSD TYPE=MAP(MAP,DSECT),                                   X
+               MODE=INOUT,                                             X
+               LANG=COBOL,                                             X
+               STORAGE=AUTO,                                           X
+               MAPATTS=(COLOR,HILIGHT),                                X
+               DSATTS=(COLOR,HILIGHT),                                 X
+               CTRL=(FREEKB,ALARM,FRSET),                              X
+               TIOAPFX=YES
+M1OY189  DFHMDI SIZE=(24,80),                                          X
+               LINE=1,                                                 X
+               COLUMN=1
+* PRIMEIRA LINHA
+         DFHMDF POS=(01,35),                                           X
+               LENGTH=10,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               INITIAL='COMO JOGAR'
+* SEGUNDA  LINHA
+         DFHMDF POS=(02,15),                                           X
+               LENGTH=36,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               INITIAL='PARA INICIAR O JOGO, PRESSIONE ENTER'
+* TERCEIRA LINHA
+         DFHMDF POS=(03,15),                                           X
+               LENGTH=45,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               INITIAL='APOS ISSO, VAI INICIAR UMA SEQUENCIA DE CORES'
+* QUARTA   LINHA
+         DFHMDF POS=(04,15),                                           X
+               LENGTH=29,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               INITIAL='DEPOIS QUE A SEQUENCIA ACABAR'
+* QUINTA   LINHA
+         DFHMDF POS=(05,15),                                           X
+               LENGTH=53,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               INITIAL='VOCE DEVE COLOCAR A MESMA SEQUENCIA QUE FOI MOSX
+               TRADA.'
+* SEXTA    LINHA
+         DFHMDF POS=(06,15),                                           X
+               LENGTH=47,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               INITIAL='OS BOTOES PARA AS CORES SAO PF6, PF7, PF8 E PF9X
+               '
+* SETIMA   LINHA
+         DFHMDF POS=(07,15),                                           X
+               LENGTH=19,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=BLUE,                                             X
+               INITIAL='SENDO PF6 PARA AZUL'
+* OITAVA   LINHA
+         DFHMDF POS=(08,15),                                           X
+               LENGTH=14,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=GREEN,                                            X
+               INITIAL='PF7 PARA VERDE'
+* NONA     LINHA
+         DFHMDF POS=(09,15),                                           X
+               LENGTH=17,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=RED,                                              X
+               INITIAL='PF8 PARA VERMELHO'
+* DECIMA   LINHA
+         DFHMDF POS=(10,15),                                           X
+               LENGTH=16,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=YELLOW,                                           X
+               INITIAL='PF9 PARA AMARELO'
+* DECIMA 1ALINHA
+         DFHMDF POS=(11,15),                                           X
+               LENGTH=36,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               INITIAL='NO MOMENTO DE INTRODUZIR A SEQUENCIA'
+* DECIMA 2ALINHA BOTAO AZUL
+         DFHMDF POS=(12,15),                                           X
+               LENGTH=29,                                              X
+               ATTRB=(ASKIP,BRT),                                      X
+               COLOR=DEFAULT,                                          X
+               INITIAL='VOCE TERA APENAS 20 SEGUNDOS!'
+* DECIMA 3ALINHA
+         DFHMDF POS=(13,15),                                           X
+               LENGTH=29,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               INITIAL='CASO CONTRARIO, VOCE PERDERA!'
+* DECIMA 6A   LINHA
+         DFHMDF POS=(16,20),                                           X
+               LENGTH=28,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               INITIAL='PF3 PARA VOLTAR PARA O JOGO!'
+         DFHMSD TYPE=FINAL
+         END

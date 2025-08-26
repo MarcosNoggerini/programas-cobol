@@ -1,0 +1,154 @@
+      *----------------------------------------------------------------*
+       IDENTIFICATION                      DIVISION.
+      *----------------------------------------------------------------*
+       PROGRAM-ID.                         P1099A4.
+       AUTHOR.                             MARCOS E GUILHERME.
+
+      *----------------------------------------------------------------*
+       ENVIRONMENT                         DIVISION.
+      *----------------------------------------------------------------*
+       CONFIGURATION                       SECTION.
+       SPECIAL-NAMES.
+           DECIMAL-POINT IS COMMA.
+
+      *----------------------------------------------------------------*
+       DATA                                DIVISION.
+      *----------------------------------------------------------------*
+       WORKING-STORAGE                     SECTION.
+      *----------------------------------------------------------------*
+       77  WS-MSG-ERRO                     PIC X(80).
+       77  WS-LENGTH                       PIC S9(04) COMP.
+
+       77  WS-SQLCODE                      PIC X(10).
+
+       01  WS-DFHCOMMAREA.
+           05 WS-FASE                      PIC X(01).
+           05 SEQUENCIA-DFH                PIC X(08).
+           05 CONT-DFH                     PIC 9(03).
+           05 TAMANHO-SEQ-DFH              PIC 9(03).
+           05 RODADA-DFH                   PIC 9(03).
+           05 WS-COR                       PIC X(01).
+           05 WS-INDEX-DFH                 PIC 9(03).
+           05 PONTOS                       PIC 9(05).
+           05 SEQ-VITORIA                  PIC 9(03).
+           05 USUARIO                      PIC X(20).
+
+           COPY M1OY188.
+           COPY DFHAID.
+           COPY DFHBMSCA.
+
+      *----------------------------------------------------------------*
+       LINKAGE                             SECTION.
+      *----------------------------------------------------------------*
+       01  DFHCOMMAREA.
+           05 OCCURS 0 TO 24576 TIMES DEPENDING ON EIBCALEN
+                                           PIC X(01).
+      *----------------------------------------------------------------*
+       PROCEDURE                           DIVISION.
+      *----------------------------------------------------------------*
+           EXEC CICS HANDLE CONDITION
+              ERROR(999-ERROR)
+           END-EXEC
+
+
+           MOVE DFHCOMMAREA                TO WS-DFHCOMMAREA
+           IF EIBCALEN EQUAL 0
+           MOVE '1'                        TO WS-FASE
+           END-IF
+
+           EVALUATE WS-FASE
+              WHEN '1' PERFORM 100-FASE1
+              WHEN '2' PERFORM 200-FASE2
+              WHEN OTHER
+                 MOVE '1'                  TO WS-FASE
+                 PERFORM 999-ENCERRA-TRANSACAO
+           END-EVALUATE
+           .
+
+       100-FASE1.
+           MOVE LOW-VALUES                 TO M1OY188O
+           MOVE SEQ-VITORIA                TO STREAKO
+           MOVE PONTOS                     TO PONTOO
+           PERFORM 999-TRATA-FASE2
+           .
+       200-FASE2.
+           EXEC CICS HANDLE AID
+              PF3     (220-PF3)
+              PF12    (230-PF12)
+              ANYKEY  (240-ANYKEY)
+           END-EXEC
+
+           EXEC CICS RECEIVE
+              MAP   ('M1OY188')
+              MAPSET('M1OY188')
+              INTO  (M1OY188I)
+           END-EXEC
+           .
+
+       220-PF3.
+           MOVE '1'                        TO WS-FASE
+           EXEC CICS XCTL
+               PROGRAM('P1OYA90V')
+               COMMAREA(WS-DFHCOMMAREA)
+               LENGTH(LENGTH OF WS-DFHCOMMAREA)
+           END-EXEC
+           .
+       230-PF12.
+           MOVE +80                        TO WS-LENGTH
+           MOVE 'TERMINO NORMAL DA TRANSACAO Y188'
+                                           TO WS-MSG-ERRO
+           PERFORM 999-ENCERRA-TRANSACAO
+           .
+
+       240-ANYKEY.
+           PERFORM 999-TRATA-FASE2
+           .
+
+       999-ENCERRA-TRANSACAO.
+            EXEC CICS SEND TEXT
+               FROM (WS-MSG-ERRO)
+               LENGTH(WS-LENGTH)
+               FREEKB ERASE
+            END-EXEC
+            EXEC CICS RETURN
+            END-EXEC
+            .
+
+       999-MANDA-TELA.
+           EXEC CICS SEND
+              MAP ('M1OY188')
+              MAPSET('M1OY188')
+               CURSOR
+           END-EXEC
+
+           .
+       999-CHAMA-FASE1.
+           MOVE '1'                        TO WS-FASE
+
+           EXEC CICS XCTL
+               PROGRAM('P1OY188V')
+               COMMAREA(WS-DFHCOMMAREA)
+               LENGTH(LENGTH OF WS-DFHCOMMAREA)
+           END-EXEC
+           .
+
+       999-CHAMA-FASE2.
+           MOVE '2'                        TO WS-FASE
+
+           EXEC CICS XCTL
+               PROGRAM('P1OY188V')
+               COMMAREA(WS-DFHCOMMAREA)
+               LENGTH(LENGTH OF WS-DFHCOMMAREA)
+           END-EXEC
+           .
+
+       999-TRATA-FASE2.
+           PERFORM 999-MANDA-TELA
+           PERFORM 999-CHAMA-FASE2
+           .
+
+       999-ERROR.
+           MOVE +80                        TO WS-LENGTH
+           MOVE 'ERRO GENERICO'            TO WS-MSG-ERRO
+           PERFORM 999-ENCERRA-TRANSACAO
+           .

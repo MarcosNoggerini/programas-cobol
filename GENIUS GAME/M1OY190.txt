@@ -1,0 +1,579 @@
+M1OY190  DFHMSD TYPE=MAP(MAP,DSECT),                                   X
+               MODE=INOUT,                                             X
+               LANG=COBOL,                                             X
+               STORAGE=AUTO,                                           X
+               MAPATTS=(COLOR,HILIGHT),                                X
+               DSATTS=(COLOR,HILIGHT),                                 X
+               CTRL=(FREEKB,ALARM,FRSET),                              X
+               TIOAPFX=YES
+M1OY190  DFHMDI SIZE=(24,80),                                          X
+               LINE=1,                                                 X
+               COLUMN=1
+* PRIMEIRA LINHA
+MSGP1    DFHMDF POS=(01,01),                                           X
+               LENGTH=35,                                              X
+               ATTRB=(ASKIP,BRT),                                      X
+               COLOR=DEFAULT,                                          X
+               INITIAL='PRESSIONE PF1 PARA SABER COMO JOGAR'
+* PRIMEIRA LINHA
+         DFHMDF POS=(01,38),                                           X
+               LENGTH=01,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* PRIMEIRA LINHA DELIMITADOR
+         DFHMDF POS=(01,45),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* PRIMEIRA LINHA CAMPO USER
+         DFHMDF POS=(01,66),                                           X
+               LENGTH=05,                                              X
+               ATTRB=ASKIP,                                            X
+               INITIAL='USER:',                                        X
+               COLOR=DEFAULT
+* PRIMEIRA LINHA CAMPO USER
+USER     DFHMDF POS=(01,72),                                           X
+               LENGTH=08,                                              X
+               PICOUT='X(08)',                                         X
+               COLOR=DEFAULT
+* SEGUNDA  LINHA
+         DFHMDF POS=(02,37),                                           X
+               LENGTH=01,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* SEGUNDA  LINHA DELIMITADOR
+         DFHMDF POS=(02,46),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* TERCEIRA LINHA
+         DFHMDF POS=(03,36),                                           X
+               LENGTH=08,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* TERCEIRA LINHA DELIMITADOR
+         DFHMDF POS=(03,47),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* QUARTA   LINHA
+         DFHMDF POS=(04,35),                                           X
+               LENGTH=12,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* QUARTA   LINHA DELIMITADOR
+         DFHMDF POS=(04,48),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* QUINTA   LINHA
+         DFHMDF POS=(05,34),                                           X
+               LENGTH=03,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* QUINTA   LINHA BOTAO AMARELO
+YELLOW1  DFHMDF POS=(05,38),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=YELLOW,                                           X
+               HILIGHT=REVERSE
+* QUINTA   LINHA
+         DFHMDF POS=(05,45),                                           X
+               LENGTH=03,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* QUINTA   LINHA DELIMITADOR
+         DFHMDF POS=(05,49),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* QUINTA   LINHA CAMPO INFORMATIVO AZUL
+         DFHMDF POS=(05,67),                                           X
+               LENGTH=04,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=BLUE,                                             X
+               INITIAL='    ',                                         X
+               HILIGHT=REVERSE
+* DECIMA 9ALINHA DELIMITADOR
+         DFHMDF POS=(05,72),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* SEXTA    LINHA
+         DFHMDF POS=(06,33),                                           X
+               LENGTH=04,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* SEXTA    LINHA BOTAO AMARELO
+YELLOW2  DFHMDF POS=(06,38),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=YELLOW,                                           X
+               HILIGHT=REVERSE
+* SEXTA    LINHA
+         DFHMDF POS=(06,45),                                           X
+               LENGTH=04,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* SEXTA    LINHA DELIMITADOR
+         DFHMDF POS=(06,50),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* SEXTA    LINHA CAMPO INFORMATIVO AZUL
+         DFHMDF POS=(06,67),                                           X
+               LENGTH=04,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=BLUE,                                             X
+               INITIAL=' F6 ',                                         X
+               HILIGHT=REVERSE
+* DECIMA 9ALINHA DELIMITADOR
+         DFHMDF POS=(06,72),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* SETIMA   LINHA
+         DFHMDF POS=(07,32),                                           X
+               LENGTH=05,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* SETIMA   LINHA BOTAO AMARELO
+YELLOW3  DFHMDF POS=(07,38),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=YELLOW,                                           X
+               HILIGHT=REVERSE
+* SETIMA   LINHA
+         DFHMDF POS=(07,45),                                           X
+               LENGTH=05,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* SETIMA   LINHA DELIMITADOR
+         DFHMDF POS=(07,51),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* QUINTA   LINHA CAMPO INFORMATIVO AZUL
+         DFHMDF POS=(07,67),                                           X
+               LENGTH=04,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=BLUE,                                             X
+               INITIAL='    ',                                         X
+               HILIGHT=REVERSE
+* DECIMA 9ALINHA DELIMITADOR
+         DFHMDF POS=(07,72),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* OITAVA   LINHA
+         DFHMDF POS=(08,31),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* OITAVA   LINHA BOTAO AMARELO
+YELLOW4  DFHMDF POS=(08,38),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=YELLOW,                                           X
+               HILIGHT=REVERSE
+* OITAVA   LINHA
+         DFHMDF POS=(08,45),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* OITAVA   LINHA DELIMITADOR
+         DFHMDF POS=(08,52),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* NONA     LINHA
+         DFHMDF POS=(09,30),                                           X
+               LENGTH=22,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* NONA     LINHA DELIMITADOR
+         DFHMDF POS=(09,53),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* NONA     LINHA CAMPO INFORMATIVO VERDE
+         DFHMDF POS=(09,67),                                           X
+               LENGTH=04,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=GREEN,                                            X
+               INITIAL='    ',                                         X
+               HILIGHT=REVERSE
+* DECIMA 9ALINHA DELIMITADOR
+         DFHMDF POS=(09,72),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA   LINHA
+         DFHMDF POS=(10,29),                                           X
+               LENGTH=24,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* DECIMA   LINHA DELIMITADOR
+         DFHMDF POS=(10,54),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA   LINHA CAMPO INFORMATIVO VERDE
+         DFHMDF POS=(10,67),                                           X
+               LENGTH=04,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=GREEN,                                            X
+               INITIAL=' F7 ',                                         X
+               HILIGHT=REVERSE
+* DECIMA 9ALINHA DELIMITADOR
+         DFHMDF POS=(10,72),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA 1ALINHA BOTAO AZUL
+BLUE1    DFHMDF POS=(11,28),                                           X
+               LENGTH=05,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=BLUE,                                             X
+               HILIGHT=REVERSE
+* DECIMA 1ALINHA
+         DFHMDF POS=(11,34),                                           X
+               LENGTH=14,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* DECIMA 1ALINHA BOTAO VERMELHO
+RED1     DFHMDF POS=(11,49),                                           X
+               LENGTH=05,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=RED,                                              X
+               HILIGHT=REVERSE
+* DECIMA 1ALINHA DELIMITADOR
+         DFHMDF POS=(11,55),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA 1ALINHA CAMPO INFORMATIVO VERDE
+         DFHMDF POS=(11,67),                                           X
+               LENGTH=04,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=GREEN,                                            X
+               INITIAL='    ',                                         X
+               HILIGHT=REVERSE
+* DECIMA 9ALINHA DELIMITADOR
+         DFHMDF POS=(11,72),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA 2ALINHA BOTAO AZUL
+BLUE2    DFHMDF POS=(12,27),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=BLUE,                                             X
+               HILIGHT=REVERSE
+* DECIMA 2ALINHA
+         DFHMDF POS=(12,34),                                           X
+               LENGTH=02,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* DECIMA 2ALINHA LOGO
+         DFHMDF POS=(12,38),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               INITIAL='GENIUS'
+* DECIMA 2ALINHA
+         DFHMDF POS=(12,45),                                           X
+               LENGTH=02,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* DECIMA 2ALINHA BOTAO VERMELHO
+RED2     DFHMDF POS=(12,49),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=RED,                                              X
+               HILIGHT=REVERSE
+* DECIMA 2ALINHA DELIMITADOR
+         DFHMDF POS=(12,56),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA 3ALINHA BOTAO AZUL
+BLUE3    DFHMDF POS=(13,27),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=BLUE,                                             X
+               HILIGHT=REVERSE
+* DECIMA 3ALINHA
+         DFHMDF POS=(13,34),                                           X
+               LENGTH=02,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* DECIMA 3ALINHA LOGO
+         DFHMDF POS=(13,38),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               INITIAL=' GAME '
+* DECIMA 3ALINHA
+         DFHMDF POS=(13,45),                                           X
+               LENGTH=03,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* DECIMA 3ALINHA BOTAO VERMELHO
+RED3     DFHMDF POS=(13,49),                                           X
+               LENGTH=06,                                              X
+               ATTRB=PROT,                                             X
+               COLOR=RED,                                              X
+               HILIGHT=REVERSE
+* DECIMA 3ALINHA DELIMITADOR
+         DFHMDF POS=(13,56),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA 3ALINHA CAMPO INFORMATIVO VERMELHO
+         DFHMDF POS=(13,67),                                           X
+               LENGTH=04,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=RED,                                              X
+               INITIAL='    ',                                         X
+               HILIGHT=REVERSE
+* DECIMA 9ALINHA DELIMITADOR
+         DFHMDF POS=(13,72),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA 4ALINHA BOTAO AZUL
+BLUE4    DFHMDF POS=(14,28),                                           X
+               LENGTH=05,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=BLUE,                                             X
+               HILIGHT=REVERSE
+* DECIMA 4ALINHA
+         DFHMDF POS=(14,34),                                           X
+               LENGTH=14,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* DECIMA 4A   LINHA BOTAO VERMELHO
+RED4     DFHMDF POS=(14,49),                                           X
+               LENGTH=05,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=RED,                                              X
+               HILIGHT=REVERSE
+* DECIMA 4ALINHA DELIMITADOR
+         DFHMDF POS=(14,55),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA 4ALINHA CAMPO INFORMATIVO VERMELHO
+         DFHMDF POS=(14,67),                                           X
+               LENGTH=04,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=RED,                                              X
+               INITIAL=' F8 ',                                         X
+               HILIGHT=REVERSE
+* DECIMA 9ALINHA DELIMITADOR
+         DFHMDF POS=(14,72),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA 5A   LINHA
+         DFHMDF POS=(15,29),                                           X
+               LENGTH=22,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* DECIMA 5ALINHA DELIMITADOR
+         DFHMDF POS=(15,54),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA 5ALINHA CAMPO INFORMATIVO VERMELHO
+         DFHMDF POS=(15,67),                                           X
+               LENGTH=04,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=RED,                                              X
+               INITIAL='    ',                                         X
+               HILIGHT=REVERSE
+* DECIMA 9ALINHA DELIMITADOR
+         DFHMDF POS=(15,72),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA 6A   LINHA
+         DFHMDF POS=(16,30),                                           X
+               LENGTH=20,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* DECIMA 6ALINHA DELIMITADOR
+         DFHMDF POS=(16,53),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA 7ALINHA
+         DFHMDF POS=(17,31),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* DECIMA 7ALINHA MAPA VERDE
+GREEN1   DFHMDF POS=(17,38),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=GREEN,                                            X
+               HILIGHT=REVERSE
+* DECIMA 7ALINHA
+         DFHMDF POS=(17,45),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* DECIMA 7ALINHA DELIMITADOR
+         DFHMDF POS=(17,52),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA 7ALINHA CAMPO INFORMATIVO AMARELO
+         DFHMDF POS=(17,67),                                           X
+               LENGTH=04,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=YELLOW,                                           X
+               INITIAL='    ',                                         X
+               HILIGHT=REVERSE
+* DECIMA 9ALINHA DELIMITADOR
+         DFHMDF POS=(17,72),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA 8ALINHA
+         DFHMDF POS=(18,32),                                           X
+               LENGTH=05,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* DECIMA 8ALINHA MAPA VERDE
+GREEN2   DFHMDF POS=(18,38),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=GREEN,                                            X
+               HILIGHT=REVERSE
+* DECIMA 8ALINHA
+         DFHMDF POS=(18,45),                                           X
+               LENGTH=05,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* DECIMA 8ALINHA DELIMITADOR
+         DFHMDF POS=(18,51),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA 8ALINHA CAMPO INFORMATIVO AMARELO
+         DFHMDF POS=(18,67),                                           X
+               LENGTH=04,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=YELLOW,                                           X
+               INITIAL=' F9 ',                                         X
+               HILIGHT=REVERSE
+* DECIMA 9ALINHA DELIMITADOR
+         DFHMDF POS=(18,72),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA 9ALINHA
+         DFHMDF POS=(19,33),                                           X
+               LENGTH=04,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* DECIMA 9ALINHA MAPA VERDE
+GREEN3   DFHMDF POS=(19,38),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=GREEN,                                            X
+               HILIGHT=REVERSE
+* DECIMA 9ALINHA
+         DFHMDF POS=(19,45),                                           X
+               LENGTH=03,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* DECIMA 9ALINHA DELIMITADOR
+         DFHMDF POS=(19,50),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* DECIMA 9ALINHA CAMPO INFORMATIVO AMARELO
+         DFHMDF POS=(19,67),                                           X
+               LENGTH=04,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=YELLOW,                                           X
+               INITIAL='    ',                                         X
+               HILIGHT=REVERSE
+* DECIMA 9ALINHA DELIMITADOR
+         DFHMDF POS=(19,72),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* VIGESIMA LINHA
+         DFHMDF POS=(20,34),                                           X
+               LENGTH=03,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* VIGESIMA LINHA MAPA VERDE
+GREEN4   DFHMDF POS=(20,38),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=GREEN,                                            X
+               HILIGHT=REVERSE
+* VIGESIMA LINHA
+         DFHMDF POS=(20,45),                                           X
+               LENGTH=03,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* VIGESIMA LINHA DELIMITADOR
+         DFHMDF POS=(20,49),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* VIGESIMA 1A LINHA
+         DFHMDF POS=(21,35),                                           X
+               LENGTH=12,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* VIGESIMA 1A LINHA DELIMITADOR
+         DFHMDF POS=(21,48),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* VIGESIMA 2A LINHA
+         DFHMDF POS=(22,36),                                           X
+               LENGTH=10,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* VIGESIMA 2A LINHA DELIMITADOR
+         DFHMDF POS=(22,47),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* VIGESIMA 3A LINHA
+         DFHMDF POS=(23,37),                                           X
+               LENGTH=06,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* VIGESIMA 3A LINHA DELIMITADOR
+         DFHMDF POS=(23,46),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+* VIGESIMA 4A LINHA
+         DFHMDF POS=(24,01),                                           X
+               LENGTH=04,                                              X
+               ATTRB=(ASKIP,BRT),                                      X
+               COLOR=DEFAULT,                                          X
+               INITIAL='MSG:'
+MSG      DFHMDF POS=(24,06),                                           X
+               LENGTH=30,                                              X
+               ATTRB=(ASKIP,BRT),                                      X
+               COLOR=DEFAULT
+         DFHMDF POS=(24,38),                                           X
+               LENGTH=04,                                              X
+               ATTRB=ASKIP,                                            X
+               COLOR=DEFAULT,                                          X
+               HILIGHT=REVERSE
+* VIGESIMA 4A LINHA DELIMITADOR
+         DFHMDF POS=(24,45),                                           X
+               LENGTH=00,                                              X
+               ATTRB=ASKIP
+         DFHMSD TYPE=FINAL
+         END
